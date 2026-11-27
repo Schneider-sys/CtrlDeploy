@@ -20,7 +20,12 @@ as they did before the DLL was installed.
 ## Installation
 
 1. Close the game.
-2. Copy `CtrlDeploy.dll` into the game root folder.
+2. Copy `CtrlDeploy.dll` into the game root folder (next to `gamemd.exe`, `Phobos.dll`, `Ares.dll`):
+
+   ```
+   D:\Games\Yuri's Revenge\CtrlDeploy.dll
+   ```
+
 3. Launch the game through Syringe as usual. Syringe scans DLLs carrying a `.syhks00` section,
    so no extra configuration is needed.
 4. Once loaded, `CtrlDeploy.log` appears in the game folder.
@@ -34,8 +39,7 @@ To uninstall, delete `CtrlDeploy.dll`; nothing else is touched.
 Add these to the unit's section in a rules file:
 
 ```ini
-[Unit]
-DeploysInto=
+[AMCV]
 AllowCtrlDeploy=yes
 AllowCtrlDeploy.ShowBuilding=yes
 AllowCtrlDeploy.ShowBuildingPlace=no

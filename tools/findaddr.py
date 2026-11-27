@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-import sys, struct, pefile
-pe = pefile.PE(r"D:\Game\RA2\YRMOD\gamemd.exe", fast_load=True)
+import sys, os, struct, pefile
+MOD_DIR = os.environ.get("MOD_DIR", ".")
+pe = pefile.PE(os.path.join(MOD_DIR, "gamemd.exe"), fast_load=True)
 img = pe.get_memory_mapped_image()
 base = pe.OPTIONAL_HEADER.ImageBase
 for arg in sys.argv[1:]:

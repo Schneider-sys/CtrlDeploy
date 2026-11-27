@@ -7,7 +7,7 @@
 import struct, sys, os
 import pefile
 
-MOD = r"D:\Game\RA2\YRMOD"
+MOD = os.environ.get("MOD_DIR", ".")
 DLLS = ["Phobos.dll", "Ares.dll", "Kratos.dll", "IHCore.dll", "SyringeEx.dll"]
 
 def parse_dll(path):

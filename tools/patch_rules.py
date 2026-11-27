@@ -1,5 +1,5 @@
 # -*- coding: latin-1 -*-
-import sys
+import os, sys
 
 path = sys.argv[1] if len(sys.argv) > 1 else r"D:\Game\RA2\YRMOD\rulesmd.ini"
 

@@ -8,11 +8,11 @@
     python gd.py xrefs 0x739AC0             搜索 call/jmp 到目标
     python gd.py str <addr>                 读 C 字符串
 """
-import sys, struct
+import sys, os, struct
 import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32, CS_OPT_SYNTAX_INTEL
 
-EXE = r"D:\Game\RA2\YRMOD\gamemd.exe"
+EXE = os.path.join(os.environ.get("MOD_DIR", "."), "gamemd.exe")
 IMAGE_BASE = 0x400000
 
 _pe = None
