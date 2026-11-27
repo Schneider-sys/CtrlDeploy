@@ -17,7 +17,7 @@
 ## 安装
 
 1. 关掉游戏。
-2. 把 `CtrlDeploy.dll` 复制到游戏根目录（和 `gamemd.exe`、`Phobos.dll`、`Ares.dll` 放一起）：
+2. 把 `CtrlDeploy.dll` 复制到游戏根目录。
 3. 照常用 Syringe 启动游戏。Syringe 会自动扫描带 `.syhks00` 段的 DLL，不需要额外配置。
 4. 正常加载后，游戏目录下会出现 `CtrlDeploy.log`。
 
