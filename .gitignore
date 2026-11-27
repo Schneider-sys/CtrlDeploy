@@ -1,0 +1,25 @@
+# 构建中间产物
+build/*.obj
+build/*.lib
+build/*.exp
+build/*.pdb
+build/*.ilk
+build/*.dll
+build/t*.cpp
+build/t*.bat
+build/test_*.cpp
+build/test_*.bat
+build/*_test.bat
+build/dump.bat
+build/full_test.bat
+
+# 发行包与本地 DLL
+dist/
+CtrlDeploy.dll
+
+# 备份与临时
+src/*.bak.cpp
+tools/__pycache__/
+*.log
+*.user
+.vs/
