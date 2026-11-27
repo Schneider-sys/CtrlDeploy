@@ -181,11 +181,16 @@ DeployKey=alt
 
 ## 编译
 
-需要 VS2022 BuildTools（x86 工具链）和 YRpp 头文件。
+需要 VS2022（x86 工具链）和 [YRpp](https://github.com/Phobos-developers/Phobos/tree/develop/YRpp)
+头文件（YRpp 是 Phobos 仓库里的一个子目录，复制出来即可）。
 
 ```bat
+set YRPP_DIR=D:\path\to\Phobos\YRpp
 build\build.bat
 ```
+
+脚本用 `vswhere` 自动定位 VS 的 `vcvarsall.bat`（找不到时可用 `VCVARS` 环境变量指定），
+产物是 `build\CtrlDeploy.dll`。
 
 或用现成命令：
 
