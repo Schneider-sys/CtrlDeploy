@@ -1,36 +1,42 @@
 # CtrlDeploy.dll
 
-给 Yuri's Revenge 1.001 + Syringe 用的扩展 DLL。
+**English** | [简体中文](README.zh-CN.md)
 
-让**拥有 `DeploysInto=` 的载具**（MCV 等）可以用 **Alt + 左键点地面** 指定位置：
-载具会开往该格，到位后自动展开成建筑（建筑类型由 `DeploysInto` 决定）。
+An extension DLL for Yuri's Revenge 1.001 + Syringe.
 
-与 **Ares 3.0p1**、**Phobos v0.5-alpha2**、**Kratos** 共存，不修改游戏文件。
+It lets **any vehicle with `DeploysInto=`** (MCVs and friends) be sent to a chosen cell with
+**Alt + Left Click**: the vehicle drives to that cell and deploys into its building
+(the building type comes from `DeploysInto`).
 
-功能**默认关闭**：需要在你自己的规则文件里给对应单位段加一句
-`AllowCtrlDeploy=yes`，该单位才响应 Alt+左键。没写的单位行为与装 DLL 前一致。
+Works alongside **Ares 3.0p1**, **Phobos v0.5-alpha2** and **Kratos**, and never modifies
+game files.
+
+The feature is **off by default**: add `AllowCtrlDeploy=yes` to the unit's section in your own
+rules file and only that unit responds to Alt + Left Click. Units without the key behave exactly
+as they did before the DLL was installed.
 
 ---
 
-## 安装
+## Installation
 
-1. 关掉游戏。
-2. 把 `CtrlDeploy.dll` 复制到游戏根目录（和 `gamemd.exe`、`Phobos.dll`、`Ares.dll` 放一起）：
+1. Close the game.
+2. Copy `CtrlDeploy.dll` into the game root folder (next to `gamemd.exe`, `Phobos.dll`, `Ares.dll`):
 
    ```
    D:\Game\RA2\YRMOD\CtrlDeploy.dll
    ```
 
-3. 照常用 Syringe 启动游戏。Syringe 会自动扫描带 `.syhks00` 段的 DLL，不需要额外配置。
-4. 正常加载后，游戏目录下会出现 `CtrlDeploy.log`。
+3. Launch the game through Syringe as usual. Syringe scans DLLs carrying a `.syhks00` section,
+   so no extra configuration is needed.
+4. Once loaded, `CtrlDeploy.log` appears in the game folder.
 
-卸载：删掉 `CtrlDeploy.dll` 即可，游戏其余文件不受影响。
+To uninstall, delete `CtrlDeploy.dll`; nothing else is touched.
 
 ---
 
-## 开关配置（默认全部关闭）
+## Options (all off by default)
 
-在规则文件的单位段里加：
+Add these to the unit's section in a rules file:
 
 ```ini
 [AMCV]
@@ -47,171 +53,199 @@ AllowCtrlDeploy.RadialIndicatorRadius=5
 AllowCtrlDeploy.DeployKey=alt
 ```
 
-| 键 | 默认 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `AllowCtrlDeploy` | `no` | 该单位是否启用 `DeployKey`+左键指定位置：单位会开过去，但**不会**到位展开（展开看 `DeployOnArrive`）。写在该单位段或（对能收回的建筑）建筑段都行；建筑段不写则自动沿用收回后载具的配置 |
-| `AllowCtrlDeploy.ShowBuilding` | `no` | 按住触发键时是否在鼠标指针处显示部署后建筑的幽灵预览 |
-| `AllowCtrlDeploy.ShowBuildingPlace` | `no` | 预览时是否同时画出建造格子（需要 `ShowBuilding=yes`）。用原版 `PLACE.SHP` 绘制：可建格绿色、不可建格红色 |
-| `AllowCtrlDeploy.Translucency` | `75` | 预览透明度，取值 `0` / `25` / `50` / `75`，与 Phobos 的 `PlacementPreview.Translucency` 相同 |
-| `AllowCtrlDeploy.AutoDeploy` | `no` | 单位闲置时（没有移动目的地、没有攻击目标、所在格连续停滞）自动部署 |
-| `AllowCtrlDeploy.AutoDeployDelay` | `60` | 闲置多少逻辑帧后触发自动部署，约 60 帧 = 4 秒；有效范围 1–3600 |
-| `AllowCtrlDeploy.AutoDeployOnce` | `no` | 闲置自动部署只做一次：`AutoDeploy` 触发成功后，该单位（以及它收起后生成的新单位）不再自动部署。与 `DeployOnArrive` 完全独立 |
-| `AllowCtrlDeploy.DeployOnArrive` | `no` | 到点展开：单位到达 Alt 指定的位置后立刻展开。单独写它也能响应「指定位置」（不需要 `AllowCtrlDeploy=yes`），与 `AutoDeploy` 的闲置检测无关 |
-| `AllowCtrlDeploy.RadialIndicator` | `no` | 预览时是否绘制视觉指示器（以鼠标格为圆心的地面圆环） |
-| `AllowCtrlDeploy.RadialIndicatorRadius` | `0` | 指示器半径，单位格；`0` 表示自动取建筑地基的长边 |
-| `AllowCtrlDeploy.DeployKey` | `alt` | 触发键：`ctrl` / `alt` / `shift`，或直接写 VK 数字（如 `17`=Ctrl、`18`=Alt）。写在单位段里只覆盖该单位；不写则用全局段的默认值 |
+| `AllowCtrlDeploy` | `no` | Enables `DeployKey` + Left Click pathing for this unit: it drives to the cell but does **not** deploy on arrival (see `DeployOnArrive`). Can be set on the unit section or, for buildings that can pack up, on the building section; if the building section has no key, the configuration of the vehicle it unpacks into is used |
+| `AllowCtrlDeploy.ShowBuilding` | `no` | While the trigger key is held, draw a ghost preview of the finished building at the mouse cursor |
+| `AllowCtrlDeploy.ShowBuildingPlace` | `no` | Also draw the foundation cells in the preview (requires `ShowBuilding=yes`). Uses the stock `PLACE.SHP`: buildable cells green, blocked cells red |
+| `AllowCtrlDeploy.Translucency` | `75` | Preview translucency, `0` / `25` / `50` / `75`, same meaning as Phobos' `PlacementPreview.Translucency` |
+| `AllowCtrlDeploy.AutoDeploy` | `no` | Deploy automatically while the unit is idle (no move destination, no attack target, sitting on the same cell) |
+| `AllowCtrlDeploy.AutoDeployDelay` | `60` | How many logic frames of idling before auto-deploy; 60 frames ≈ 4 seconds; valid range 1–3600 |
+| `AllowCtrlDeploy.AutoDeployOnce` | `no` | Auto-deploy only once: after a successful `AutoDeploy`, that unit (and the new unit created when it packs up) no longer auto-deploys. Completely independent of `DeployOnArrive` |
+| `AllowCtrlDeploy.DeployOnArrive` | `no` | Deploy on arrival: deploy as soon as the unit reaches the Alt-clicked cell. Works on its own (no `AllowCtrlDeploy=yes` needed) and is unrelated to `AutoDeploy`'s idle detection |
+| `AllowCtrlDeploy.RadialIndicator` | `no` | Draw a ground circle centred on the mouse cell while previewing |
+| `AllowCtrlDeploy.RadialIndicatorRadius` | `0` | Circle radius in cells; `0` uses the long side of the building foundation |
+| `AllowCtrlDeploy.DeployKey` | `alt` | Trigger key: `ctrl` / `alt` / `shift`, or a raw VK number (`17` = Ctrl, `18` = Alt, `16` = Shift). Set on a unit section to override only that unit; otherwise the global default is used |
 
-全局默认按键（任意被扫描的 ini 里加一段）：
+Global default trigger key (add a section to any scanned ini):
 
 ```ini
 [AllowCtrlDeploy]
 DeployKey=alt
 ```
 
-这样所有单位默认按 `alt`；某个单位段再写 `AllowCtrlDeploy.DeployKey=alt`，就只给那个单位单独改回来。
+This makes `alt` the default for every unit; a unit section can then override it individually.
 
-- 布尔值支持 `yes` / `true` / `1`（大小写不敏感）。
-- 预览按**整格吸附**移动，并以建筑地基左上角为锚点绘制，因此预览占地与部署后的实际占地一致。
-- `AutoDeploy` 只对当前玩家的单位生效，AI 单位不会因为该开关自行展开；触发后写日志 `[autodeploy]`。
-- `AutoDeployDelay` 单独控制每个单位的闲置阈值，默认 60 帧（约 4 秒），范围 1–3600。
-- 四个开关各管一件事，互不控制：`AllowCtrlDeploy=yes` 管「能按触发键指定位置并走过去」；`AutoDeploy=yes` 管「闲置检测，闲着就自己展开」；`DeployOnArrive=yes` 管「走到指定位置后就地展开」；`AutoDeployOnce=yes` 管「闲置自动部署只做一次」。只写 `AllowCtrlDeploy=yes` 时单位会走到目标格然后停住不展开；再补 `DeployOnArrive=yes` 才会到点展开；`AutoDeployOnce` 只影响 `AutoDeploy`，不影响上面两条——`AutoDeploy=yes` + `AutoDeployOnce=yes` 就是「闲着展开一次，之后收起/移动都不再自动展开」。
-- `DeployKey` 决定按住哪个键点击地面才触发部署，默认 `alt`；写 `alt` / `shift` 或 VK 数字（`17`=Ctrl、`18`=Alt、`16`=Shift）都行。它按单位段生效，可以给不同单位配不同触发键。注意：`DeployKey=ctrl` 与游戏原生「Ctrl+左键=强制攻击」是同一组合，本 DLL 会在游戏处理之前先拦下这条消息，所以点到单位上仍按原版攻击处理（见 `HandleDeployClick` 里的 `pTarget` 检查）。默认 `alt` 与游戏原生操作不冲突。
-- `ShowBuildingPlace` 是 `ShowBuilding` 的子功能：只有 `ShowBuilding=yes` 且 `ShowBuildingPlace=yes` 时才会画格子。格子直接用原版放置建筑的 `PLACE.SHP`（`frame 0` 绿色可建 / `frame SlopeIndex+2` 红色不可建）。
-- 格子可建判定按格独立进行：建筑占用（`OccupationFlags & 0x80`）→ 单位/步兵/飞机（`FirstObject` 链）→ 树/石头等 Terrain → 矿石/道路等 Overlay → 水面/岩石/围墙 → 斜坡，全部通过才是绿格。
-- `RadialIndicator` 默认关闭；打开后在鼠标格中心画一圈地面圆环，半径由 `RadialIndicatorRadius` 控制（格），`0` 时自动用建筑地基长边。
-- 不写或写 `no`：该单位完全不受影响。
-- DLL 会扫描游戏根目录及一层子目录下的所有 `*.ini`（`rulesmd.ini` / `rules.ini` 优先），因此写在 Ares `[#include]` 子文件里的语句同样能读到；只读，绝不修改规则文件。
-
----
-
-## 使用
-
-1. 选中一辆拥有 `DeploysInto` 的载具（例如 MCV）。
-2. 按住 **Alt**，左键点击想部署的地面位置。
-3. 载具会开向那个格子，到位后自动展开成建筑。
-
-已经部署好的建筑也能用同样的操作搬走：
-
-1. 选中一座由 `AllowCtrlDeploy=yes` 的载具部署出来的建筑（例如基地车展开的建造厂）。
-2. 按住 **Alt**，左键点击新的地面位置。
-3. 建筑先按原版流程**正常收回成载具**，载具开向目标格，到位后再展开成建筑。
-
-行为细节：
-
-- **需要先开启开关**：在单位段里写 `AllowCtrlDeploy=yes`（见下一节），默认关闭。
-  不需要给载具加武器。
-- 建筑搬家的前提是：该建筑带 `UndeploysInto`，且它收回后的那个载具类型写了
-  `AllowCtrlDeploy=yes`。判断看的是载具，不是建筑。
-- 选中建筑按住 Alt 时，`ShowBuilding` / `ShowBuildingPlace` / `Translucency` /
-  `RadialIndicator` / `RadialIndicatorRadius` 同样生效（预览的就是收回后再展开的样子）。
-- 建筑搬家走的是原版“卖出/收回”流程（`Sell`），所以会按原版规则扣钱/走动画；
-  建造中、正在出售的建筑不会被处理。
-- 不吞鼠标消息：点击先交给游戏正常处理，DLL 只额外补一条移动命令，
-  因此 Ctrl 的原有功能（编队、强制攻击、框选）不受影响。
-- 一次点击只指挥**一辆**选中的载具（选中列表里第一辆符合条件的）。
-  要部署多辆，逐个选中后分别点击。
-- 如果中途被别的指令打断（手动右键、被攻击后反击），DLL 会周期性重新下发
-  移动命令，把车拉回目标格。
-- 目标格必须可建造；位置不合法时 `TryToDeploy()` 失败，日志记
-  `[deploy] ... result=false`，载具停在原地。
-- 点敌方单位、建筑时不触发（交给游戏原本的攻击逻辑）。
-- 点侧边栏 / UI 区域时忽略（`ProcessClickCoords` 返回 false）。
-- 建筑搬家的日志是 `[click] building=... undeploy -> cell=(x, y)` 与
-  `[undeploy] unit=... spawned, deploy at cell=(x, y)`。
+- Booleans accept `yes` / `true` / `1` (case-insensitive).
+- The preview snaps to whole cells and is anchored on the top-left cell of the building foundation,
+  so the previewed footprint matches the real one after deployment.
+- `AutoDeploy` only applies to the current player's units; AI units never deploy because of it.
+  Each trigger writes `[autodeploy]` to the log.
+- `AutoDeployDelay` is per unit, defaults to 60 frames (≈ 4 seconds), valid range 1–3600.
+- The four switches each own one behaviour and never control each other:
+  `AllowCtrlDeploy=yes` = "can be sent to a clicked cell"; `AutoDeploy=yes` = "deploy when idle";
+  `DeployOnArrive=yes` = "deploy when the destination is reached"; `AutoDeployOnce=yes` = "auto-deploy
+  only once". With only `AllowCtrlDeploy=yes` the unit drives to the cell and stops;
+  add `DeployOnArrive=yes` to deploy there; `AutoDeployOnce` only affects `AutoDeploy`, so
+  `AutoDeploy=yes` + `AutoDeployOnce=yes` means "deploy once when idle, never again after packing".
+- `DeployKey` decides which key must be held while clicking the ground; default `alt`.
+  Writing `DeployKey=ctrl` collides with the game's native Ctrl + Left Click (force attack):
+  the DLL intercepts the message before the game sees it, but clicks on a unit/building are still
+  left to the original attack logic (the `pTarget` check in `HandleDeployClick`). The default `alt`
+  does not conflict with any native binding.
+- `ShowBuildingPlace` is a sub-feature of `ShowBuilding`: cells are only drawn when both keys are
+  `yes`. It draws the stock `PLACE.SHP` (`frame 0` = buildable/green, `frame SlopeIndex+2` =
+  blocked/red).
+- Cell buildability is checked per cell: building occupation (`OccupationFlags & 0x80`) →
+  unit/infantry/aircraft (`FirstObject` chain) → terrain objects such as trees and rocks → overlays
+  such as ore and roads → water / rock / wall → slopes. Only a cell that passes all of them is green.
+- `RadialIndicator` is off by default; when enabled it draws a ground circle centred on the mouse
+  cell, radius in cells from `RadialIndicatorRadius` (`0` = long side of the foundation).
+- Missing key or `no`: the unit is completely unaffected.
+- The DLL scans every `*.ini` in the game root and one level of subdirectories
+  (`rulesmd.ini` / `rules.ini` first), so keys placed in Ares `[#include]` files are found too.
+  It only reads; rules files are never written.
 
 ---
 
-## 日志
+## Usage
 
-`CtrlDeploy.log` 和 DLL 同目录，每次启动覆盖重写。关键事件：
+1. Select a vehicle that has `DeploysInto` (an MCV, for example).
+2. Hold **Alt** and left-click the ground cell where you want it.
+3. The vehicle drives there and deploys on arrival.
 
-| 日志 | 含义 |
+Already deployed buildings can be relocated the same way:
+
+1. Select a building that was deployed from a vehicle with `AllowCtrlDeploy=yes`.
+2. Hold **Alt** and left-click the new ground position.
+3. The building packs up into its vehicle through the normal game flow, the vehicle drives to the
+   target cell and deploys again on arrival.
+
+Behaviour details:
+
+- **The option must be enabled first**: add `AllowCtrlDeploy=yes` (see above); default is off.
+  No weapon is needed on the vehicle.
+- Building relocation requires that the building has `UndeploysInto` and that the vehicle it
+  unpacks into has `AllowCtrlDeploy=yes`. The vehicle's setting is what matters, not the building's.
+- While a building is selected and Alt is held, `ShowBuilding` / `ShowBuildingPlace` /
+  `Translucency` / `RadialIndicator` / `RadialIndicatorRadius` all work for it as well
+  (the preview shows how it will look after unpacking and deploying again).
+- Relocation uses the stock pack-up/sell flow (`Sell`), so it costs money and plays the normal
+  animation; buildings still under construction or being sold are skipped.
+- Mouse messages are not swallowed: the click is passed to the game first and the DLL only adds a
+  move order afterwards, so native Ctrl behaviour (groups, force attack, drag selection) is untouched.
+- One click moves **one** selected vehicle (the first eligible one in the selection list).
+  Select and click again for more.
+- If the order gets overridden (right-click, counter-attack while being shot), the DLL periodically
+  re-issues the move order and pulls the vehicle back to the target cell.
+- The target cell must be buildable; if not, `TryToDeploy()` fails, the log records
+  `[deploy] ... result=false`, and the vehicle stays where it is.
+- Clicking enemy units or buildings does nothing (the game's own attack logic handles it).
+- Clicks on the sidebar / UI are ignored (`ProcessClickCoords` returns false).
+- Relocation writes `[click] building=... undeploy -> cell=(x, y)` and
+  `[undeploy] unit=... spawned, deploy at cell=(x, y)` to the log.
+
+---
+
+## Log
+
+`CtrlDeploy.log` sits next to the DLL and is rewritten on every launch. Key events:
+
+| Line | Meaning |
 | --- | --- |
-| `[boot]` | DLL 初始化，带编译日期 |
-| `[switch] 单位ID AllowCtrlDeploy=... ShowBuilding=... ShowBuildingPlace=... AutoDeploy=... Delay=N Radial=... Radius=N Translucency=NN` | 首次查询某单位开关的结果（之后走缓存） |
-| `[autodeploy] unit=ID idle at (x, y), deployed` | 闲置自动部署触发 |
-| `[boot] wndproc hooked hwnd=...` | 已接管游戏窗口过程（之后才会响应 Alt+左键） |
-| `[click] unit=ID deploy at cell=(x, y)` | 识别到 Alt+左键部署点击 |
-| `[resend] unit=ID -> (x, y)` | 移动命令被覆盖后重新下发 |
-| `[deploy] unit=ID ... result=true/false` | 调用 `TryToDeploy()` 的结果 |
-| `[intent] drop/timeout` | 意图被移除（单位没了、不可部署、超时） |
+| `[boot]` | DLL initialised, with build date |
+| `[switch] UNIT AllowCtrlDeploy=... ShowBuilding=... ShowBuildingPlace=... AutoDeploy=... Delay=N Radial=... Radius=N Translucency=NN` | Result of the first query for a unit (cached afterwards) |
+| `[autodeploy] unit=ID idle at (x, y), deployed` | Idle auto-deploy triggered |
+| `[boot] wndproc hooked hwnd=...` | Game window procedure subclassed (Alt + Left Click works from this point) |
+| `[click] unit=ID deploy at cell=(x, y)` | Alt + Left Click deploy click recognised |
+| `[resend] unit=ID -> (x, y)` | Move order re-issued after being overridden |
+| `[deploy] unit=ID ... result=true/false` | Result of `TryToDeploy()` |
+| `[intent] drop/timeout` | Pending intent removed (unit gone, not deployable, timed out) |
 
-调试顺序：先看有没有 `[boot] wndproc hooked`，再看点击后有没有 `[click]`，
-最后看 `[deploy]` 的 `result`。
+Debugging order: first check `[boot] wndproc hooked`, then whether a click produced `[click]`,
+then the `result` of `[deploy]`.
 
 ---
 
-## 实现要点
+## Implementation notes
 
-- 只用两个 Syringe hook，都落在**没有其它 DLL 占用**的地址上：
+- Only two Syringe hooks, both at addresses no other DLL uses:
 
-  | 地址 | 大小 | 用途 |
+  | Address | Size | Purpose |
   | --- | --- | --- |
-  | `0x55D365` | 6 | `MainLoop` 内每帧（`sub esp,0x1b4`），处理输入、意图与自动部署 |
-  | `0x4F451B` | 5 | 主渲染循环第三次 `TacticalClass::Render` 之后，绘制预览与指示器 |
+  | `0x55D365` | 6 | Every frame inside `MainLoop` (`sub esp,0x1b4`); input, intents and auto-deploy |
+  | `0x4F451B` | 5 | After the third `TacticalClass::Render` call; draws preview and indicator |
 
-  避开 `0x55D360`（Phobos 的 `MainLoop_FrameStep_Begin`）、`0x6D528A`
-  （Phobos 的 `TacticalClass_DrawPlacement`）和 `0x741970` / `0x741983`
-  （Phobos 的一系列 `AssignDestination` hook）。
+  Avoided: `0x55D360` (Phobos `MainLoop_FrameStep_Begin`), `0x6D528A` (Phobos
+  `TacticalClass_DrawPlacement`), and `0x741970` / `0x741983` (Phobos `AssignDestination` hooks).
 
-- 子类化游戏窗口（`EnumWindows` + `SetWindowLongPtr(GWLP_WNDPROC)`），
-  只观察 `WM_LBUTTONUP`。修饰键（`Ctrl` / `Alt` / `Shift` 任一）用 `GetKeyState`
-  读取（`wParam` 没有修饰键标志位），具体哪个键由单位段 `DeployKey` 决定，
-  **不调用 `GetAsyncKeyState`**——那个 API 的低位是全局共享的“按下过”状态，
-  每帧轮询会把它消耗掉，导致游戏收不到 Ctrl / 左键。
-- 消息先交给原窗口过程（`CallWindowProcA`），让游戏内部按下/抬起状态完整配对；
-  DLL 随后再补一条 `QueueMission(Move)` + `SetDestination`。
-- 用 `DisplayClass::ProcessClickCoords`（`0x692300`）把客户区坐标换算成地图格；
-  该函数只读，不修改游戏全局状态（反汇编确认）。
-- 用 `UnitClass::SetDestination`（`0x741970`）直接下发移动命令。
-- 单位开关 `AllowCtrlDeploy` 从扫描到的规则文件里按单位 ID 查询一次并缓存
-  （自己解析 INI，只读不写；`rulesmd.ini` / `rules.ini` 优先，其次根目录与一层子目录的其它 `*.ini`）；没写、或写了 no，就完全不触发。
-- 日志 `[rules] scanned N ini files, M keys` 会显示实际扫描到的文件数与被收集的语句数。
-- 每帧检查载具位置，曼哈顿距离 ≤ 2 格且已停住时调用
-  `UnitClass::TryToDeploy()`（`0x7393C0`）。
-- 预览：`DrawDeployPreview()` 在渲染 hook 里查选中的可部署单位，用
-  `WWMouseClass::GetCoords` + `DisplayClass::ProcessClickCoords`（`0x692300`）
-  得到鼠标格；建筑 SHP 用 `CC_Draw_Shape`（`0x4AED70`）绘制，建造格用原版
-  `PLACE.SHP`（指针 `0x8A03FC`），指示器用 `DSurface::DrawLine` 画圆环。
-- 已确认地址的函数用 `__thiscall` 函数指针直调，不依赖 YRpp 的 `JMP_THIS`
-  宏（那个宏假设编译器生成 EBP 帧）。
-- 运行环境：只用 Windows 自带的 `KERNEL32.dll` / `USER32.dll`（后者用于拦截鼠标消息），C 运行库静态链接，不需要安装 VC++ 运行库。
+- The game window is subclassed (`EnumWindows` + `SetWindowLongPtr(GWLP_WNDPROC)`) and only
+  `WM_LBUTTONUP` is observed. The modifier (`Ctrl` / `Alt` / `Shift`) is read with `GetKeyState`
+  (`wParam` carries no modifier bit), and which key counts comes from `DeployKey`.
+  `GetAsyncKeyState` is deliberately **not** used: its low bit is global "pressed since last call"
+  state, and polling it every frame eats it, which makes the game miss Ctrl / left clicks.
+- Messages go to the original window procedure first (`CallWindowProcA`) so the game's
+  press/release state stays consistent; the DLL then appends `QueueMission(Move)` + `SetDestination`.
+- `DisplayClass::ProcessClickCoords` (`0x692300`) converts client coordinates to a map cell;
+  disassembly confirms it is read-only and does not touch global game state.
+- `UnitClass::SetDestination` (`0x741970`) issues the move order directly.
+- Unit options are queried once per unit ID from the scanned rules files and cached
+  (own INI parser, read-only; `rulesmd.ini` / `rules.ini` first, then other `*.ini` in the root and
+  one level of subdirectories); missing or `no` means the unit is never touched.
+- The log line `[rules] scanned N ini files, M keys` shows how many files were scanned and how many
+  keys collected.
+- Every frame the vehicle's position is checked; at Manhattan distance ≤ 2 cells and standing still,
+  `UnitClass::TryToDeploy()` (`0x7393C0`) is called.
+- Preview: `DrawDeployPreview()` looks up the selected deployable unit in the render hook, gets the
+  mouse cell via `WWMouseClass::GetCoords` + `DisplayClass::ProcessClickCoords` (`0x692300`), draws
+  the building SHP with `CC_Draw_Shape` (`0x4AED70`), the foundation with the stock `PLACE.SHP`
+  (pointer at `0x8A03FC`), and the indicator circle with `DSurface::DrawLine`.
+- Functions with known addresses are called through `__thiscall` function pointers instead of YRpp's
+  `JMP_THIS` macro, which assumes the compiler generated an EBP frame.
+- Runtime dependencies: only the Windows-shipped `KERNEL32.dll` / `USER32.dll` (the latter for
+  mouse messages). The C runtime is statically linked, so no VC++ redistributable is needed.
 
 ---
 
-## 编译
+## Building
 
-需要 VS2022（x86 工具链）和 [YRpp](https://github.com/Phobos-developers/Phobos/tree/develop/YRpp)
-头文件（YRpp 是 Phobos 仓库里的一个子目录，复制出来即可）。
+Requires VS2022 (x86 toolchain) and the [YRpp](https://github.com/Phobos-developers/Phobos/tree/develop/YRpp)
+headers (YRpp is a subdirectory of the Phobos repository; copy it out).
 
 ```bat
 set YRPP_DIR=D:\path\to\Phobos\YRpp
 build\build.bat
 ```
 
-脚本用 `vswhere` 自动定位 VS 的 `vcvarsall.bat`（找不到时可用 `VCVARS` 环境变量指定），
-产物是 `build\CtrlDeploy.dll`。
+The script locates `vcvarsall.bat` via `vswhere` (override with the `VCVARS` environment variable)
+and produces `build\CtrlDeploy.dll`.
 
-或用现成命令：
+Or run the commands manually:
 
 ```
 cl /c /nologo /W3 /O2 /MT /GR- /GS- /Oy- /EHs-c- /std:c++20 /utf-8 ^
    /D SYR_VER=2 /D HAS_EXCEPTIONS=0 /D NOMINMAX ^
    /D _CRT_SECURE_NO_WARNINGS /D _WIN32_WINNT=0x0601 ^
-   /I "<YRpp 目录>" /Fo"build\CtrlDeploy.obj" src\CtrlDeploy.cpp
+   /I "<YRpp dir>" /Fo"build\CtrlDeploy.obj" src\CtrlDeploy.cpp
 
 link /DLL /NOLOGO /MACHINE:X86 /SUBSYSTEM:WINDOWS ^
    /OUT:"build\CtrlDeploy.dll" build\CtrlDeploy.obj kernel32.lib user32.lib
 ```
 
-注意 **不要**加 `WIN32_LEAN_AND_MEAN`——它会让 `<windows.h>` 不再定义 `byte`，
-YRpp 的 `GeneralDefinitions.h` 会编译失败。
+Do **not** add `WIN32_LEAN_AND_MEAN`: it stops `<windows.h>` from defining `byte`, which breaks
+YRpp's `GeneralDefinitions.h`.
 
 ---
 
-## 已知限制
+## Known limitations
 
-- 目标格如果是水面 / 坡地 / 已有建筑，部署会失败，载具停在原地，日志记 `result=false`。
-- 一次点击只处理一辆载具。
-- 依赖游戏窗口接收鼠标消息；如果运行在某种完全不经过窗口消息的输入模式下
-  （极少见），子类化不会收到 `WM_LBUTTONUP`，此时需要改用窗口模式测试。
+- If the target cell is water, a slope or already occupied by a building, deployment fails, the
+  vehicle stays put and the log records `result=false`.
+- One click handles one vehicle.
+- The DLL depends on the game window receiving mouse messages; in an input mode that bypasses
+  window messages entirely (very rare) the subclassed procedure never sees `WM_LBUTTONUP`, and
+  windowed mode would be required for testing.
+
+---
+
+[简体中文版 README](README.zh-CN.md) · [中文详细说明书](说明书.md)
